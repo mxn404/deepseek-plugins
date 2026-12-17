@@ -17,6 +17,7 @@ import { afterEach, describe, expect, it } from 'vitest'
 import {
   countOccurrences,
   requestText,
+  rulesText,
   textResponse,
   toolCallResponse,
   type RulesHarness,
@@ -107,7 +108,7 @@ describe('compaction replay', () => {
     expect(after).toContain('SCOPED-PROBE')
     expect(countOccurrences(after, 'ALWAYS-ON-PROBE')).toBe(1)
     expect(countOccurrences(after, 'SCOPED-PROBE')).toBe(1)
-    expect(after).toContain('<system-reminder>')
+    expect(rulesText(adapter.requests[4]!)).toContain('<system-reminder>')
   })
 
   it('replays from the current snapshot: changed rules enter new, deleted rules are skipped', async () => {
@@ -176,7 +177,7 @@ describe('compaction replay', () => {
     expect(result).not.toBeNull()
     await runTurn(agent, 'after compaction')
 
-    expect(requestText(adapter.requests[3]!)).not.toContain('<system-reminder>')
+    expect(rulesText(adapter.requests[3]!)).toBe('')
   })
 
   it('does not replay when replayAfterCompaction is false', async () => {

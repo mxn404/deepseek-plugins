@@ -133,6 +133,18 @@ export function requestText(request: GenerateOptions): string {
     .join('\n')
 }
 
+/**
+ * Flatten only the messages this plugin injected, matched by the producer
+ * source it declares. DSH 0.3.0 also adds its own `<system-reminder>` messages
+ * (runtime context), so `requestText` cannot answer whether this plugin spoke.
+ */
+export function rulesText(request: GenerateOptions): string {
+  return request.messages
+    .filter(message => message.source?.kind === 'dsh-path-rules')
+    .map(message => message.content.map(block => block.type === 'text' ? block.text : '').join(''))
+    .join('\n')
+}
+
 /** Count non-overlapping occurrences of one probe in a request. */
 export function countOccurrences(haystack: string, needle: string): number {
   let count = 0
@@ -146,7 +158,7 @@ export function countOccurrences(haystack: string, needle: string): number {
 
 /** Extract the first `<system-reminder>` block from a model request. */
 export function reminderText(request: GenerateOptions): string | undefined {
-  return /<system-reminder>[\s\S]*?<\/system-reminder>/.exec(requestText(request))?.[0]
+  return /<system-reminder>[\s\S]*?<\/system-reminder>/.exec(rulesText(request))?.[0]
 }
 
 /**

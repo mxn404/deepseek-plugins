@@ -155,6 +155,6 @@ pnpm --dir /home/ubuntu/code/deepseek-harness dsh --profile dev --dump-config   
   `warn` 是全部线索。
 - **`apply_patch` 不算触碰**：dsh 0.2.2 在 `edit` 旁边多了一个 `apply_patch` 工具（单个
   patch 字符串，没有 `file_path`），本插件只认 `read` / `write` / `edit` 的 `file_path`，
-  所以走 `apply_patch` 的改动不会触发路径规则。当前 rc.1 的出厂 preset 把该工具关着
-  （`applyPatch: false`），所以这还只是潜在缺口；哪天你在 profile 里打开它，用到它的
-  仓库请继续用常驻规则或 `read` / `edit` 触发。
+  所以走 `apply_patch` 的改动不会触发路径规则。dsh 0.2.3-alpha.2 起 `apply_patch` 跟随
+  `edit` 默认开启，在 0.3.0-rc.3 上是现存的缺口；用到它的仓库请继续用常驻规则，或先
+  `read` 范围内的文件来触发。

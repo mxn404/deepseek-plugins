@@ -14,6 +14,7 @@ import { afterEach, describe, expect, it } from 'vitest'
 import {
   countOccurrences,
   requestText,
+  rulesText,
   textResponse,
   toolCallBatch,
   toolCallResponse,
@@ -36,7 +37,7 @@ describe('session start', () => {
     await runTurn(agent)
 
     expect(adapter.requests).toHaveLength(1)
-    expect(requestText(adapter.requests[0]!)).not.toContain('<system-reminder>')
+    expect(rulesText(adapter.requests[0]!)).toBe('')
     expect(harness.warnings).toEqual([])
   })
 
@@ -406,7 +407,7 @@ describe('mid-session always-on refresh', () => {
     const agent = await harness.createAgent('mock')
 
     await runTurn(agent)
-    expect(requestText(adapter.requests[0]!)).not.toContain('<system-reminder>')
+    expect(rulesText(adapter.requests[0]!)).toBe('')
 
     await writeFileIn(root, '.dsh/rules/late.md', '# Late always on\n\nLATE-ALWAYS-ON-PROBE\n')
     await runTurn(agent, 'again')

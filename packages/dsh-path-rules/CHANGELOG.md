@@ -1,5 +1,16 @@
 # dsh-path-rules
 
+## 0.1.3
+
+### Patch Changes
+
+- Build and test against dsh 0.3.0-rc.3 (and cordis 4.2.1 / schemastery 3.20.1):
+  `engines.dsh` and the `@deepseek-ai/*` peer ranges move to
+  `>=0.3.0-rc.3 <0.3.1-0`, so an installation on the current harness no longer
+  refuses the plugin as incompatible. Runtime behavior is unchanged. The
+  integration tests now select this plugin's messages by their `dsh-path-rules`
+  source, because dsh 0.3.0 adds its own `<system-reminder>` runtime context.
+
 ## 0.1.2
 
 ### Patch Changes
