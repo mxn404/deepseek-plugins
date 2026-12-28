@@ -39,19 +39,25 @@ deepseek-plugins/
 | 包 | 形态 | 一句话 |
 |---|---|---|
 | `dsh-path-rules` | 仅宿主 | 按路径生效的 `.dsh/rules/` 规则；agent 碰到范围内的文件才注入对应约定 |
-| `dsh-worktree-switch` | 宿主 + 浏览器 | 把会话放进 Git worktree 的开关与面板：离开即撤销、遗留分支可清理、会话头部常驻当前副本 badge |
 | `dsh-lifecycle-hooks` | 仅宿主 | 用户 / 项目 / 本地三层的 `.dsh/hooks.json` 生命周期钩子：拦截/审批工具、改写结果、注入上下文、继续停下的 turn |
-| `dsh-new-session` | 宿主 + 浏览器 | 输入 `/clear`（别名 `/new`）开一段新对话，留在当前工作目录（含 worktree 副本），旧对话保留在历史里 |
 
 `dsh-path-rules` 与 `dsh-lifecycle-hooks` 没有浏览器半：没有 `src/client/`、`dsh.client`
 与 `exports["./client"]`，`tsdown.config.ts` 也只跑 `hostConfig()`。
 
+### 已下线插件
+
+以下插件已在本仓库下线、后续不再维护，源码、CI 任务与市场条目均已移除：
+
+- `dsh-new-session`（最后版本 `0.2.1`）
+- `dsh-worktree-switch`（最后版本 `0.5.2`）
+
+此前发布到 npm 的版本不会自动删除，但不再接收修复或更新。
+
 ## Windows 支持
 
-4 个插件都按原生 Windows（Node win32 + dsh 的 win32 组合）的行为做了适配：CI 有
-`windows-latest` lane，跑 install、typecheck、build、纯函数与客户端 spec。依赖真实 shell
-的集成测试在 Windows 上显式 skip 并说明原因（本仓测试骨架还没有 pwsh 栈）；文件锁、
-MAX_PATH 这类真实 OS 语义目前是文档化限制，等 Windows 集成 harness 落地后再纳入。
+本仓两个插件都按原生 Windows（Node win32 + dsh 的 win32 组合）的行为做了适配：CI 有
+`windows-latest` lane，跑 install、typecheck、build 与平台无关的纯函数 spec。依赖真实 shell
+的集成测试在 Windows 上显式 skip 并说明原因（本仓测试骨架还没有 pwsh 栈）。
 POSIX 上的既有写法与匹配语义保持不变；只有两处**显式放宽**是跨平台生效的——`paths`
 glob 的反斜杠归一化，以及规则文件 / module 扩展名大小写不敏感（POSIX 上原本能用的写法
 仍然可用，见各包 README）。
@@ -67,14 +73,10 @@ glob 的反斜杠归一化，以及规则文件 / module 扩展名大小写不�
   Windows 编辑器写出的 `.dsh/hooks.json` 不会被整层丢弃；module 扩展名大小写不敏感。
   `run.command` 由宿主 shell 执行（Windows 上是 pwsh），`match.tool` 要写宿主实际挂载
   的工具名。
-- **`dsh-worktree-switch`**：识别盘符与 UNC 路径，面板按分隔符无关方式判定「当前副本」；
-  git 调用不抢 `.git/index.lock` 并启用 `core.longpaths`；副本删除遇文件占用会清只读位
-  后有限重试，仍失败时报出真实原因，且绝不 force 删除有未提交改动的副本。
 - **工具链**：构建脚本用平台正确的 pnpm 启动方式（Windows 上是 `pnpm.cmd`），启动失败
   会打印真实的 spawn 错误。
 
-已知限制：文件锁重试只能降低失败率、不保证 100%；MAX_PATH 只在 git 侧缓解；Windows
-沙箱/ACL 由宿主负责，插件不改变它。各包 README 的 Windows 节写了细节与 pwsh 写法。
+各包 README 的 Windows 节写了细节与 pwsh 写法。
 
 ## 首次使用
 

@@ -1,6 +1,7 @@
 # Sandbox 多根：让 worktree 会话的空间就是副本目录
 
-- 状态：**提案（未开工）**，面向上游 `deepseek-harness`，目标版本 `0.2.x`
+- 状态：**已搁置**（`dsh-worktree-switch` 已在本仓库下线、不再维护，本提案仅作历史记录保留），
+  面向上游 `deepseek-harness`，目标版本 `0.2.x`
 - 提出背景：`dsh-worktree-switch` 的会话空间问题（见「问题」）
 - 结论先行：**需要上游把 `workspace-write` 的可写边界从「一个根」改成「一组根」**，并由会话投影承载这组根；否则任何「会话空间 = worktree」的做法都会撞上 linked worktree 的 git 管理目录在副本之外这一事实。
 

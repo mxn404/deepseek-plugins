@@ -16,7 +16,7 @@ README 里的安装/行为说明）改动合并进 main 之后，**立刻走完�
 
 ## 2. 合并后发版
 
-在**主 checkout**（本机 `/home/ubuntu/code/deepseek-plugins`，不是 `.dsh/worktrees/...`）做：
+在**主 checkout**（本机 `/home/ubuntu/code/deepseek-plugins`，不是任何 linked worktree 检出）做：
 
 1. `git pull --ff-only origin main`
 2. `pnpm release:version`（= `changeset version`）：改 `package.json`、`CHANGELOG.md`，删除对应

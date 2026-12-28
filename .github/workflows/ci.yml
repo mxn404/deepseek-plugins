@@ -61,12 +61,3 @@ jobs:
           tests/format.spec.ts tests/hooks-file.spec.ts tests/command.spec.ts
           tests/discovery.spec.ts tests/session-step.spec.ts tests/observe.spec.ts
           tests/audit.spec.ts
-      - name: dsh-worktree-switch pure + client specs
-        run: >-
-          pnpm --filter dsh-worktree-switch exec vitest run
-          tests/guard.spec.ts tests/guard-event.spec.ts tests/config.spec.ts
-          tests/platform.spec.ts tests/copy-containment.spec.ts
-          tests/badge.client.spec.tsx tests/chip.client.spec.tsx
-          tests/notice.client.spec.tsx tests/panel.client.spec.tsx
-      - name: dsh-new-session client specs
-        run: pnpm --filter dsh-new-session exec vitest run tests/new-session.client.spec.ts
