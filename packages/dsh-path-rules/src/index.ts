@@ -22,6 +22,7 @@ import type { Context } from '@deepseek-ai/cordis'
 import type { Agent, PreStepDecision } from '@deepseek-ai/dsh-agent'
 import type {} from '@deepseek-ai/dsh-compaction'
 import { createUserMessage } from '@deepseek-ai/dsh-llm'
+import type {} from '@deepseek-ai/dsh-llm/types'
 import type { UserMessage } from '@deepseek-ai/dsh-session'
 import type {} from '@deepseek-ai/dsh-working-directory'
 import type { ToolExecution, ToolExecutionResult } from '@deepseek-ai/dsh-tools'
@@ -46,7 +47,10 @@ export interface RulesMessageSource {
   form: 'instructions'
 }
 
-declare module '@deepseek-ai/dsh-llm' {
+// dsh 0.4 merges LLM map entries (including message sources) on the
+// `@deepseek-ai/dsh-llm/types` subpath; the package root belongs to the Host
+// runtime (`ctx.llm`), not to this type map.
+declare module '@deepseek-ai/dsh-llm/types' {
   interface MessageSourceMap {
     'dsh-path-rules': RulesMessageSource
   }

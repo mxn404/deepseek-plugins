@@ -41,6 +41,26 @@ describe('session start', () => {
     expect(harness.warnings).toEqual([])
   })
 
+  it('keeps its reminder distinct from the host runtime-context snapshot', async () => {
+    const root = await fixture.repo()
+    await writeFileIn(root, '.dsh/rules/base.md', '# Base rules\n\nALWAYS-ON-PROBE\n')
+    const harness = await fixture.harness(root)
+    const adapter = harness.registerAdapter('mock', [textResponse('done')])
+    const agent = await harness.createAgent('mock')
+
+    await runTurn(agent)
+
+    const first = adapter.requests[0]!
+    const text = requestText(first)
+    // DSH 0.4 sends its working directory in a host-owned reminder; the
+    // plugin's rules message stays separate and the rule reaches the model once.
+    expect(text).toContain('Current working directory:')
+    expect(countOccurrences(text, 'ALWAYS-ON-PROBE')).toBe(1)
+    expect(text.indexOf('ALWAYS-ON-PROBE')).toBeLessThan(text.indexOf('Current working directory:'))
+    expect(rulesText(first)).toContain('<system-reminder>')
+    expect(rulesText(first)).toContain('ALWAYS-ON-PROBE')
+  })
+
   it('injects an always-on rule in the first request, with its source file', async () => {
     const root = await fixture.repo()
     await writeFileIn(root, '.dsh/rules/base.md', '# Base rules\n\nALWAYS-ON-PROBE\n')

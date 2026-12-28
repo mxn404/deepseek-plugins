@@ -153,8 +153,8 @@ pnpm --dir /home/ubuntu/code/deepseek-harness dsh --profile dev --dump-config   
   会话事件，压缩失败（事件带 `error`）不重放。
 - **失败可见性只在日志与索引**：没有 UI，坏规则不会弹窗；索引里的 `unavailable` 与一条
   `warn` 是全部线索。
-- **`apply_patch` 不算触碰**：dsh 0.2.2 在 `edit` 旁边多了一个 `apply_patch` 工具（单个
-  patch 字符串，没有 `file_path`），本插件只认 `read` / `write` / `edit` 的 `file_path`，
-  所以走 `apply_patch` 的改动不会触发路径规则。dsh 0.2.3-alpha.2 起 `apply_patch` 跟随
-  `edit` 默认开启，在 0.3.0-rc.3 上是现存的缺口；用到它的仓库请继续用常驻规则，或先
-  `read` 范围内的文件来触发。
+- **`apply_patch` 不算触碰**：`apply_patch` 工具只有一个 patch 字符串参数（没有
+  `file_path`），本插件只认 `read` / `write` / `edit` 的 `file_path`，所以走
+  `apply_patch` 的改动不会触发路径规则。dsh 0.2.3-alpha.2 起 `tool-fs.applyPatch`
+  默认跟随 `edit`，dsh 0.4 的出厂 standard 预设默认提供该工具；用到它的仓库请继续用
+  常驻规则或 `read` / `edit` 触发。

@@ -7,8 +7,11 @@
  */
 
 import type { Agent } from '@deepseek-ai/dsh-agent'
-import AgentLoop from '@deepseek-ai/dsh-agent-loop'
-import { mountAgentLoopTestDependencies } from '@deepseek-ai/dsh-agent-loop-testkit'
+import {
+  mountAgentLoopTestDependencies,
+  mountAgentLoopTestHarness,
+  type AgentLoopTestHarness,
+} from '@deepseek-ai/dsh-agent-loop-testkit'
 import { LocalBashExecutor } from '@deepseek-ai/dsh-bash-local'
 import type { Context } from '@deepseek-ai/cordis'
 import type { GenerateOptions, StreamChunk } from '@deepseek-ai/dsh-llm'
@@ -101,7 +104,7 @@ export async function createRulesHarness(
   }
   // The Loader/schema supplies every default, so the harness only passes overrides.
   await ctx.plugin(DshRules, config as DshRules.Config)
-  await ctx.plugin(AgentLoop, { agents: [] })
+  const loop: AgentLoopTestHarness = await mountAgentLoopTestHarness(ctx)
   const warnings: string[] = []
   vi.spyOn(ctx.logger, 'warn').mockImplementation((...args: unknown[]) => {
     warnings.push(args.map(value => String(value)).join(' '))
@@ -117,7 +120,7 @@ export async function createRulesHarness(
     },
     async createAgent(route, cwd = root) {
       sessions += 1
-      return ctx.agentLoop.create(
+      return loop.create(
         SessionId(`dsh-path-rules-${String(sessions)}`),
         { provider: route, model: 'mock' },
         { cwd },
@@ -135,7 +138,7 @@ export function requestText(request: GenerateOptions): string {
 
 /**
  * Flatten only the messages this plugin injected, matched by the producer
- * source it declares. DSH 0.3.0 also adds its own `<system-reminder>` messages
+ * source it declares. DSH 0.3+ also adds its own `<system-reminder>` messages
  * (runtime context), so `requestText` cannot answer whether this plugin spoke.
  */
 export function rulesText(request: GenerateOptions): string {
