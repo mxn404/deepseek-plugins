@@ -11,7 +11,7 @@
  * uses `describeBash` and is skipped there instead of failing on a missing tool.
  */
 
-import type { Agent } from '@deepseek-ai/dsh-agent'
+import type { Agent, AgentHandle } from '@deepseek-ai/dsh-agent'
 import AgentLoop from '@deepseek-ai/dsh-agent-loop'
 import { mountAgentLoopTestDependencies } from '@deepseek-ai/dsh-agent-loop-testkit'
 import { LocalBashExecutor } from '@deepseek-ai/dsh-bash-local'
@@ -166,7 +166,7 @@ export async function createHooksHarness(
   }
   // The Loader/schema supplies every default, so the harness only passes overrides.
   await ctx.plugin(DshLifecycleHooks, config as DshLifecycleHooks.Config)
-  const agentLoopFiber = await ctx.plugin(AgentLoop, { agents: [] })
+  await ctx.plugin(AgentLoop, {})
   const warnings: string[] = []
   const pluginWarnings: string[] = []
   vi.spyOn(ctx.logger, 'warn').mockImplementation((...args: unknown[]) => {
@@ -180,6 +180,7 @@ export async function createHooksHarness(
     if (message.startsWith(`${DshLifecycleHooks.name}:`)) pluginLogs.push(message)
   })
   let sessions = 0
+  const agentHandles: AgentHandle[] = []
   const approvalRequests: ApprovalRequest[] = []
   return {
     ctx,
@@ -205,14 +206,16 @@ export async function createHooksHarness(
       // variable carrying the extra lineage fields is assignable and reaches
       // the Session store's prepare(), which folds them into the header.
       const sessionMeta = { cwd, ...meta }
-      return ctx.agentLoop.create(
-        SessionId(`dsh-lifecycle-hooks-${String(sessions)}`),
-        { provider: route, model: 'mock' },
-        sessionMeta,
-      )
+      const handle = await ctx.agents.create({
+        sessionId: SessionId(`dsh-lifecycle-hooks-${String(sessions)}`),
+        agentOptions: { provider: route, model: 'mock' },
+        meta: sessionMeta,
+      })
+      agentHandles.push(handle)
+      return handle.agent
     },
     async disposeAgents() {
-      await agentLoopFiber.dispose()
+      for (const handle of agentHandles.splice(0)) await handle.dispose()
     },
   }
 }
@@ -221,6 +224,23 @@ export async function createHooksHarness(
 export function requestText(request: GenerateOptions): string {
   return request.messages
     .map(message => message.content.map(block => block.type === 'text' ? block.text : '').join(''))
+    .join('\n')
+}
+
+/**
+ * Messages this plugin injected, matched by the source kind it declares.
+ * DSH 0.4+ adds its own `<system-reminder>` runtime-context message, so text
+ * matching alone cannot tell whether this plugin spoke.
+ */
+export function pluginReminderMessages(request: GenerateOptions) {
+  return request.messages.filter(message => message.source?.kind === 'dsh-lifecycle-hooks')
+}
+
+/** Flatten the text blocks of the messages this plugin injected. */
+export function pluginReminderText(request: GenerateOptions): string {
+  return pluginReminderMessages(request)
+    .flatMap(message => message.content)
+    .map(block => block.type === 'text' ? block.text : '')
     .join('\n')
 }
 

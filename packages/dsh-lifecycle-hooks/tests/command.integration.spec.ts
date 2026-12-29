@@ -8,12 +8,18 @@
  * stdin/env contract by denying only when every payload field is right.
  */
 
-import type { GenerateOptions } from '@deepseek-ai/dsh-llm'
 import { access, readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
 import { createHooksFixture } from './support/fixture.ts'
-import { describeBash, requestText, textResponse, toolCallResponse } from './support/harness.ts'
+import {
+  describeBash,
+  pluginReminderMessages as reminderMessages,
+  pluginReminderText as reminderText,
+  requestText,
+  textResponse,
+  toolCallResponse,
+} from './support/harness.ts'
 import {
   bashToolCall,
   commandHook,
@@ -30,21 +36,6 @@ import {
 const fixture = createHooksFixture()
 
 afterEach(() => fixture.cleanup())
-
-/** Every model-visible message that carries a `<system-reminder>` block. */
-function reminderMessages(request: GenerateOptions) {
-  return request.messages.filter(message => message.content.some(
-    block => block.type === 'text' && block.text.includes('<system-reminder>'),
-  ))
-}
-
-/** Flatten every text block of the messages that carry a system reminder. */
-function reminderText(request: GenerateOptions): string {
-  return reminderMessages(request)
-    .flatMap(message => message.content)
-    .map(block => block.type === 'text' ? block.text : '')
-    .join('\n')
-}
 
 describeBash('a command hook on tool.pre', () => {
   it('denies the call, tells the model why, and carries its context to the next request', async () => {

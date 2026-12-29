@@ -17,16 +17,27 @@ handler：一行 `builtin`、一个子进程 `command`、或一个进程内 `mod
 [ADR-0003](../../docs/adr/0003-project-hooks-clone-equals-trust.md) 与
 [ADR-0004](../../docs/adr/0004-no-updatedinput-and-no-compaction-interception.md)。
 
+当前版本适配 **dsh 0.4.0-rc.1**（`engines.dsh: ^0.4.0-rc.1`）。
+
 ## 安装
 
-### 从 npm（发布后）
+下面的 `dev` 示例假设它是一个 web-backed profile。首次使用前先从 `web` 模板初始化；
+否则 `dsh plugin` 只会创建一个只有 base bundle 的 profile，没有 Web UI 和 `/` 技能菜单：
+
+```sh
+dsh --profile dev --from-default-profile web --dump-config
+```
+
+已有 web-backed profile（例如 `web`）时，把示例里的 `dev` 换成它即可。本机没有全局 `dsh`
+时，把命令里的 `dsh` 换成 `pnpm --dir /home/ubuntu/code/deepseek-harness dsh`。
+
+### 从 npm
 
 ```sh
 dsh plugin --profile dev add dsh-lifecycle-hooks
 ```
 
-装的是预构建产物（`prepare` 在发布前已经跑过），用户侧不需要构建授权。包名在写 spec 时
-npm 404；**发布前**要再查一次（ticket #17 的收口项），确认没有被别人占用。
+装的是预构建产物（`prepare` 在发布前已经跑过），用户侧不需要构建授权。
 
 ### 从市场索引或 git 源
 
@@ -55,14 +66,20 @@ pnpm --dir /home/ubuntu/code/deepseek-harness dsh --profile dev --dump-config \
 不可写而失败（本沙箱的默认 store 即如此），先在**该 profile** 的 `pnpm-workspace.yaml` 里
 写一行 `storeDir: <可写的 store>`，再重试同一条命令。
 
-不想动 profile 时，用临时 overlay：
+不想动现有 profile 时，用隔离的 `DSH_HOME` 建一个临时 web-backed profile：
 
 ```sh
-pnpm --dir /home/ubuntu/code/deepseek-harness dsh web \
-  --patch ./packages/dsh-lifecycle-hooks/cordis.patch.yml
+export DSH_HOME=/tmp/dsh-lifecycle-hooks-try
+pnpm --dir /home/ubuntu/code/deepseek-harness dsh --profile try \
+  --from-default-profile web --dump-config
+pnpm --dir /home/ubuntu/code/deepseek-harness dsh plugin --profile try add \
+  /home/ubuntu/code/deepseek-plugins/packages/dsh-lifecycle-hooks
+pnpm --dir /home/ubuntu/code/deepseek-harness dsh --profile try --no-open
 ```
 
-overlay 里这一行的 `name` 要写成插件包的绝对路径，否则从仓库根启动的宿主解析不到包名。
+若改用 `--patch`，overlay 行的 `name` 必须是插件入口文件的绝对路径
+（`.../packages/dsh-lifecycle-hooks/lib/index.js`），不能写包名或包目录；它仍会叠加在目标
+profile 上。
 
 ## 快速开始
 
@@ -414,7 +431,8 @@ deny 本次调用，`tool.post` 的 halt 同时把该结果变成错误，模型
 ### 审计与审批
 
 每次 hook 运行写一条 `plugin:dsh-lifecycle-hooks/run` 审计记录：正常情况下它是 Session
-日志里的一条 plugin record；dsh 0.2.2 起 `session.end` 的运行落在文件兜底里（见下）。
+日志里的一条 plugin record；dsh 0.2.2 起（当前 0.4 仍如此）`session.end` 的运行落在文件
+兜底里（见下）。
 
 ```jsonc
 {
@@ -441,7 +459,7 @@ deny 本次调用，`tool.post` 的 halt 同时把该结果变成错误，模型
 - **写不进 Session 时兜底到文件**：实验性的 plugin-record API 不可用、或宿主拒收这条记录
   时，同一份 payload 会以一行一条 JSON 的形式追加到 `<session cwd>/.dsh/hooks-audit.jsonl`，
   每个文件只 warn 一次；成功的记录路径**不会**产生这个文件。
-- **`session.end` 固定走文件兜底**：dsh 0.2.2 在 disposal 完成时把 Session 移出
+- **`session.end` 固定走文件兜底**：dsh 0.2.2 起（当前 0.4 仍如此）在 disposal 完成时把 Session 移出
   SessionStore，而离开 store 的 Session 拒收 plugin record；等这条脱手运行落定，Session
   日志已经不可写。记录不丢——它就是上面那条 JSON 行——只是落点从 Session 日志换成了
   `<session cwd>/.dsh/hooks-audit.jsonl`，第一次 warn 会指出文件路径。
@@ -542,7 +560,7 @@ deny 本次调用，`tool.post` 的 halt 同时把该结果变成错误，模型
   无法由插件重新校验。尝试替换 `value` 是协议错误，不是静默忽略。
 - **`session.end` 的审计行不在 Session 日志里**：它在 `agent/disposed` 的 teardown 中脱手
   运行，不阻塞 disposal；等它落定时宿主的 disposal 已经把 Session 移出 SessionStore，而
-  离开 store 的 Session 拒收 plugin record（dsh 0.2.2 的硬约束）。所以这一行固定写进
+  离开 store 的 Session 拒收 plugin record（dsh 0.2.2 起、0.4 仍如此的硬约束）。所以这一行固定写进
   `<session cwd>/.dsh/hooks-audit.jsonl`，每个文件 warn 一次；进程整体退出、或插件比 agent
   先销毁时，这次运行可能只留下一条失败记录。`tool.result` 与 `notification` 同理，都是
   事件提交之后的旁路。

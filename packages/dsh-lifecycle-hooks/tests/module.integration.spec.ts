@@ -13,7 +13,13 @@ import { access, readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { afterEach, expect, it } from 'vitest'
 import { createHooksFixture } from './support/fixture.ts'
-import { describeBash, requestText, textResponse, toolCallResponse } from './support/harness.ts'
+import {
+  describeBash,
+  pluginReminderMessages,
+  requestText,
+  textResponse,
+  toolCallResponse,
+} from './support/harness.ts'
 import {
   bashToolCall,
   hookRunRecords,
@@ -149,9 +155,7 @@ export default async (ctx) => {
     // Its inject reached the next request as the one system reminder.
     const request = adapter.requests[1]!
     expect(requestText(request)).toContain('the hook formatted notes.js with exit code 0')
-    const reminders = request.messages.filter(message => message.content.some(
-      block => block.type === 'text' && block.text.includes('<system-reminder>'),
-    ))
+    const reminders = pluginReminderMessages(request)
     expect(reminders).toHaveLength(1)
     expect(reminders[0]!.role).toBe('user')
     // The run is audited as a module run with no failure.

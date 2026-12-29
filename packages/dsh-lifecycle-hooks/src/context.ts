@@ -15,13 +15,14 @@
 
 import type { MessageSource } from '@deepseek-ai/dsh-llm'
 import { createUserMessage } from '@deepseek-ai/dsh-llm'
+import type {} from '@deepseek-ai/dsh-llm/types'
 import type { UserMessage } from '@deepseek-ai/dsh-session'
 
 // The plugin's own message source: an injected reminder is attributable to
 // this plugin and to nothing else, which is the only attribution the model
 // surface keeps. The host treats an unknown kind as an ordinary user message,
 // so this declaration only has to hold for this package's own typecheck.
-declare module '@deepseek-ai/dsh-llm' {
+declare module '@deepseek-ai/dsh-llm/types' {
   interface MessageSourceMap {
     'dsh-lifecycle-hooks': { kind: 'dsh-lifecycle-hooks' }
   }

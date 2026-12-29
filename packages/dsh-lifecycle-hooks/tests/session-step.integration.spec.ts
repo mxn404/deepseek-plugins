@@ -8,11 +8,17 @@
  * the absence of any model request.
  */
 
-import type { GenerateOptions } from '@deepseek-ai/dsh-llm'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
 import { createHooksFixture } from './support/fixture.ts'
-import { describeBash, requestText, textResponse, toolCallResponse } from './support/harness.ts'
+import {
+  describeBash,
+  pluginReminderMessages as reminderMessages,
+  pluginReminderText as reminderText,
+  requestText,
+  textResponse,
+  toolCallResponse,
+} from './support/harness.ts'
 import {
   commandHook,
   hookRunRecords,
@@ -27,21 +33,6 @@ import {
 const fixture = createHooksFixture()
 
 afterEach(() => fixture.cleanup())
-
-/** Every model-visible message that carries a `<system-reminder>` block. */
-function reminderMessages(request: GenerateOptions) {
-  return request.messages.filter(message => message.content.some(
-    block => block.type === 'text' && block.text.includes('<system-reminder>'),
-  ))
-}
-
-/** Flatten the text of the messages that carry a system reminder. */
-function reminderText(request: GenerateOptions): string {
-  return reminderMessages(request)
-    .flatMap(message => message.content)
-    .map(block => block.type === 'text' ? block.text : '')
-    .join('\n')
-}
 
 /** Count non-overlapping occurrences of one needle, for "exactly once" checks. */
 function occurrences(haystack: string, needle: string): number {
@@ -77,12 +68,12 @@ describeBash('session.start', () => {
     // Both hooks became one user-role reminder message, not two.
     expect(reminderMessages(first)).toHaveLength(1)
     expect(reminderMessages(first).map(message => message.source?.kind)).toEqual(['dsh-lifecycle-hooks'])
-    expect(occurrences(requestText(first), '<system-reminder>')).toBe(1)
+    expect(occurrences(reminderText(first), '<system-reminder>')).toBe(1)
     expect(requestText(first).indexOf('read CONTRIBUTING.md'))
       .toBeLessThan(requestText(first).indexOf('use pnpm, never npm install'))
     // The reminder arrives ahead of the user's own message.
-    expect(requestText(first).indexOf('<system-reminder>'))
-      .toBeLessThan(requestText(first).indexOf('hello'))
+    expect(first.messages.findIndex(message => message.source?.kind === 'dsh-lifecycle-hooks'))
+      .toBeLessThan(first.messages.findIndex(message => message.source?.kind === 'user'))
     // One audit row per run, for the event rather than the handler.
     expect(hookRunRecords(agent.session).map(record => ({
       event: record.event,
@@ -400,7 +391,7 @@ describe('a project without hooks', () => {
     await runTurn(agent, 'hello')
 
     expect(adapter.requests).toHaveLength(1)
-    expect(requestText(adapter.requests[0]!)).not.toContain('<system-reminder>')
+    expect(reminderMessages(adapter.requests[0]!)).toHaveLength(0)
     expect(hookRunRecords(agent.session)).toEqual([])
     expect(harness.warnings).toEqual([])
   })

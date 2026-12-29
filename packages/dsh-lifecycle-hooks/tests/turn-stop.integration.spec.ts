@@ -7,11 +7,16 @@
  * turn ran, the plugin's warnings, and the Session plugin records.
  */
 
-import type { GenerateOptions } from '@deepseek-ai/dsh-llm'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
 import { createHooksFixture } from './support/fixture.ts'
-import { describeBash, requestText, textResponse } from './support/harness.ts'
+import {
+  describeBash,
+  pluginReminderMessages as reminderMessages,
+  pluginReminderText as reminderText,
+  requestText,
+  textResponse,
+} from './support/harness.ts'
 import {
   commandHook,
   hook,
@@ -27,21 +32,6 @@ import {
 const fixture = createHooksFixture()
 
 afterEach(() => fixture.cleanup())
-
-/** Every model-visible message that carries a `<system-reminder>` block. */
-function reminderMessages(request: GenerateOptions) {
-  return request.messages.filter(message => message.content.some(
-    block => block.type === 'text' && block.text.includes('<system-reminder>'),
-  ))
-}
-
-/** Flatten every text block of the messages that carry a system reminder. */
-function reminderText(request: GenerateOptions): string {
-  return reminderMessages(request)
-    .flatMap(message => message.content)
-    .map(block => block.type === 'text' ? block.text : '')
-    .join('\n')
-}
 
 /** The continue runs among the audit records, in order. */
 function continueRecords(records: readonly Record<string, unknown>[]): Record<string, unknown>[] {

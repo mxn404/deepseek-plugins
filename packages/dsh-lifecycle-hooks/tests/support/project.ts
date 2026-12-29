@@ -8,7 +8,8 @@
 
 import type { Agent } from '@deepseek-ai/dsh-agent'
 import { createUserMessage } from '@deepseek-ai/dsh-llm'
-import { pluginRecordOf, type SessionEvent, type SessionEventMap } from '@deepseek-ai/dsh-session'
+import type { SessionEvent, SessionEventMap } from '@deepseek-ai/dsh-session'
+import { pluginRecordOf } from '@deepseek-ai/dsh-session-store'
 import { chmod, mkdir, mkdtemp, readFile, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
@@ -314,4 +315,3 @@ export async function waitFor(condition: () => boolean | Promise<boolean>, timeo
   }
   throw new Error(`condition did not hold within ${String(timeoutMs)} ms`)
 }
-

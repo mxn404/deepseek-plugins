@@ -8,7 +8,10 @@
  * produce; no module is mocked and no API is removed.
  */
 
-import { pluginRecordOf, Session, SessionId } from '@deepseek-ai/dsh-session'
+import { Context } from '@deepseek-ai/cordis'
+import { createLiveSession, MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
+import { SessionId } from '@deepseek-ai/dsh-session'
+import SessionStore, { pluginRecordOf, type Session } from '@deepseek-ai/dsh-session-store'
 import { access, mkdtemp, readFile, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -59,26 +62,33 @@ async function fallbackLines(): Promise<Record<string, unknown>[]> {
 
 describe('writing a hook run to the Session log', () => {
   it('appends the record and never touches the fallback file', async () => {
-    const session = Session.create(SessionId('audit-unit-ok'))
-    const warnings: string[] = []
+    const ctx = new Context()
+    try {
+      await ctx.plugin(MemorySessionDataService)
+      await ctx.plugin(SessionStore)
+      const session = await createLiveSession(ctx, { id: SessionId('audit-unit-ok') })
+      const warnings: string[] = []
 
-    recordHookRun(session, run(), { cwd: root, warn: message => warnings.push(message) })
+      recordHookRun(session, run(), { cwd: root, warn: message => warnings.push(message) })
 
-    const events = session.snapshotEvents()
-    expect(events).toHaveLength(1)
-    const record = pluginRecordOf(events[0]!)
-    expect(record?.type).toBe(RUN_RECORD)
-    expect(record?.data).toMatchObject({
-      event: 'tool.pre',
-      source: '/repo/.dsh/hooks.json',
-      hook_id: 'gate',
-      handler: 'builtin',
-      action: 'deny',
-      duration_ms: 3,
-      meta: { rule: 'no-rm', severity: 2 },
-    })
-    expect(warnings).toEqual([])
-    await expect(access(join(root, '.dsh', 'hooks-audit.jsonl'))).rejects.toThrow()
+      const events = session.snapshotEvents()
+      expect(events).toHaveLength(1)
+      const record = pluginRecordOf(events[0]!)
+      expect(record?.type).toBe(RUN_RECORD)
+      expect(record?.data).toMatchObject({
+        event: 'tool.pre',
+        source: '/repo/.dsh/hooks.json',
+        hook_id: 'gate',
+        handler: 'builtin',
+        action: 'deny',
+        duration_ms: 3,
+        meta: { rule: 'no-rm', severity: 2 },
+      })
+      expect(warnings).toEqual([])
+      await expect(access(join(root, '.dsh', 'hooks-audit.jsonl'))).rejects.toThrow()
+    } finally {
+      await ctx.fiber.dispose()
+    }
   })
 })
 

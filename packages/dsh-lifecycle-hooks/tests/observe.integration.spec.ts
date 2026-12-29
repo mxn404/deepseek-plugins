@@ -15,7 +15,7 @@ import { access, readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { afterEach, expect, it } from 'vitest'
 import { createHooksFixture } from './support/fixture.ts'
-import { describeBash, requestText, textResponse } from './support/harness.ts'
+import { describeBash, pluginReminderMessages, requestText, textResponse } from './support/harness.ts'
 import {
   bashToolCall,
   commandHook,
@@ -345,6 +345,6 @@ writeFileSync('end-finished.txt', 'finished')
     expect(harness.pluginWarnings).toEqual([])
     // No extra model messages: the tool result and the final answer only.
     expect(adapter.requests).toHaveLength(2)
-    expect(requestText(adapter.requests[1]!)).not.toContain('<system-reminder>')
+    expect(pluginReminderMessages(adapter.requests[1]!)).toHaveLength(0)
   })
 })

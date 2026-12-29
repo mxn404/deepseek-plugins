@@ -14,7 +14,14 @@ import { access } from 'node:fs/promises'
 import { join } from 'node:path'
 import { afterEach, expect, it } from 'vitest'
 import { createHooksFixture } from './support/fixture.ts'
-import { describeBash, requestText, textResponse, toolCallBatch, toolCallResponse } from './support/harness.ts'
+import {
+  describeBash,
+  pluginReminderMessages,
+  requestText,
+  textResponse,
+  toolCallBatch,
+  toolCallResponse,
+} from './support/harness.ts'
 import {
   bashToolCall,
   commandHook,
@@ -184,9 +191,7 @@ emit({
     expect(requestText(request)).toContain('GENERATED-CONTENT')
     expect(onlyToolResult(request).isError).toBe(false)
     // One user-role reminder, on the next request, with the hook's line.
-    const reminders = request.messages.filter(message => message.content.some(
-      block => block.type === 'text' && block.text.includes('<system-reminder>'),
-    ))
+    const reminders = pluginReminderMessages(request)
     expect(reminders).toHaveLength(1)
     expect(reminders[0]!.role).toBe('user')
     expect(requestText(request)).toContain('this file is generated; edit the template instead')

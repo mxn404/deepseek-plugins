@@ -33,7 +33,8 @@
 
 import { appendFileSync, mkdirSync } from 'node:fs'
 import { dirname, join } from 'node:path'
-import { appendPluginRecord, type Session } from '@deepseek-ai/dsh-session'
+import type { Session } from '@deepseek-ai/dsh-session'
+import { appendPluginRecord } from '@deepseek-ai/dsh-session-store'
 import type { HookRun } from './handler.ts'
 import { messageOf } from './message.ts'
 import type { HookAction, HookEvent, HookHandlerKind } from './hook.ts'

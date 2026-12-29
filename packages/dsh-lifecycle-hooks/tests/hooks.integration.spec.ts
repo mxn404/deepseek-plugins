@@ -13,6 +13,7 @@ import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
 import {
   describeBash,
+  pluginReminderMessages,
   requestText,
   textResponse,
   toolCallBatch,
@@ -49,7 +50,7 @@ describe('a project without hooks', () => {
 
     expect(adapter.requests).toHaveLength(2)
     expect(requestText(adapter.requests[1]!)).toContain('NOTE-CONTENT')
-    expect(requestText(adapter.requests[1]!)).not.toContain('<system-reminder>')
+    expect(pluginReminderMessages(adapter.requests[1]!)).toHaveLength(0)
     expect(harness.warnings).toEqual([])
     expect(hookRunRecords(agent.session)).toEqual([])
   })
