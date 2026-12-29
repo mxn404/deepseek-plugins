@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Matt Pocock 技能包",
+    "description": "打包 Matt Pocock 已发布 Claude Code 插件（mattpocock/skills）中的全部 39 个技能及其参考文件，并以 dsh 原生 skill provider 注册。"
+  }
+}

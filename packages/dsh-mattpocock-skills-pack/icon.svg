@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="dsh-mattpocock-skills-pack">
+  <rect width="64" height="64" rx="14" fill="#6d28d9"/>
+  <path d="M16 20.5A2.5 2.5 0 0 1 18.5 18h11l4 5h12A2.5 2.5 0 0 1 48 25.5v4H16z" fill="#ffffff"/>
+  <path d="M16 27h32v16.5a2.5 2.5 0 0 1-2.5 2.5h-27A2.5 2.5 0 0 1 16 43.5z" fill="#ffffff" opacity="0.92"/>
+  <path d="M25 33h14M25 38h14M25 43h8" stroke="#6d28d9" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="46" cy="19" r="7" fill="#fbbf24"/>
+  <path d="M43 19l2.2 2.2 4-4.4" fill="none" stroke="#3b0764" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

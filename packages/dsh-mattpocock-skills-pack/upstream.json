@@ -1,0 +1,252 @@
+{
+  "repository": "https://github.com/mattpocock/skills",
+  "commit": "a4351dd7ce7ab86cc94a183efb05abaccbae2470",
+  "pluginVersion": "1.3.2",
+  "syncedAt": "2026-12-28",
+  "scope": "skills/**/SKILL.md (all buckets)",
+  "skillCount": 39,
+  "categories": {
+    "deprecated": 0,
+    "engineering": 20,
+    "in-progress": 9,
+    "misc": 3,
+    "productivity": 7
+  },
+  "treeSha256": "af59a74a4d86df55b0f136b7258ed9bc61a18f5181791caba7779f32cefb814b",
+  "skills": [
+    {
+      "name": "ask-matt",
+      "directory": "engineering/ask-matt",
+      "path": "engineering/ask-matt/SKILL.md",
+      "sha256": "e2256c5fe1e7a0e674eb7eb3fb5e0c70462d09cfd6ceb3dbe0afcaecc1cdbfbe"
+    },
+    {
+      "name": "claude-handoff",
+      "directory": "in-progress/claude-handoff",
+      "path": "in-progress/claude-handoff/SKILL.md",
+      "sha256": "79357a18425d66d4c24048bedf83dceb79d3bba356f38014950f764a7fab4026"
+    },
+    {
+      "name": "code-review",
+      "directory": "engineering/code-review",
+      "path": "engineering/code-review/SKILL.md",
+      "sha256": "a3f74e069e9f8fc81fd11471dd16f4002f81bd7abb84c4879a4461b5f17bba81"
+    },
+    {
+      "name": "codebase-design",
+      "directory": "engineering/codebase-design",
+      "path": "engineering/codebase-design/SKILL.md",
+      "sha256": "2c20617f87ec8af6a434859f381b2f061a69b530444e74eb39e78bb016a6d1e2"
+    },
+    {
+      "name": "diagnosing-bugs",
+      "directory": "engineering/diagnosing-bugs",
+      "path": "engineering/diagnosing-bugs/SKILL.md",
+      "sha256": "849198df88cdb65fd0d97236604c1fca7ff2f22d2f705f9724a800d0266b118d"
+    },
+    {
+      "name": "domain-modeling",
+      "directory": "engineering/domain-modeling",
+      "path": "engineering/domain-modeling/SKILL.md",
+      "sha256": "52fa37ac49e192742ebb8b58fae5cc32d06f6a634b02ea6ea546afbd704778a3"
+    },
+    {
+      "name": "ea",
+      "directory": "in-progress/ea",
+      "path": "in-progress/ea/SKILL.md",
+      "sha256": "ea85dd879e71c3f782b882d9819902e5c5480fa35c0b9dc36fe69953c6c6da33"
+    },
+    {
+      "name": "git-guardrails-claude-code",
+      "directory": "misc/git-guardrails-claude-code",
+      "path": "misc/git-guardrails-claude-code/SKILL.md",
+      "sha256": "69b291d655626a01602b998a1836fcb93c058ede68dfafddfd71e87f17074764"
+    },
+    {
+      "name": "grill-me",
+      "directory": "productivity/grill-me",
+      "path": "productivity/grill-me/SKILL.md",
+      "sha256": "caaf8b8de1684f96e26b28f3c29189db5c89cce4b73e1c93d86164f66ef88637"
+    },
+    {
+      "name": "grill-with-docs",
+      "directory": "engineering/grill-with-docs",
+      "path": "engineering/grill-with-docs/SKILL.md",
+      "sha256": "7de372c13488f1ee96cc11cd8907b56b6809cc93eef776eeddd37de6b6cbe3fe"
+    },
+    {
+      "name": "grilling",
+      "directory": "productivity/grilling",
+      "path": "productivity/grilling/SKILL.md",
+      "sha256": "f0596f6b01bf15857a2f237f1243cb70e38663d6bf44f13955c83fb0263ca5bb"
+    },
+    {
+      "name": "handoff",
+      "directory": "productivity/handoff",
+      "path": "productivity/handoff/SKILL.md",
+      "sha256": "b6976f8159ee2d55c4810f955bbf6e16183c80ffcaff6f9627c0d7b6fa96fb05"
+    },
+    {
+      "name": "implement",
+      "directory": "engineering/implement",
+      "path": "engineering/implement/SKILL.md",
+      "sha256": "0e058861263cb768724e3bbe1a768e10e414268a3a3c617911cd9a8674f6ab69"
+    },
+    {
+      "name": "implement-spec",
+      "directory": "engineering/implement-spec",
+      "path": "engineering/implement-spec/SKILL.md",
+      "sha256": "345e208863ad4a5404e0a323b2db3b1d974993e1e9f1c49b3044e835a75d3db0"
+    },
+    {
+      "name": "improve-codebase-architecture",
+      "directory": "engineering/improve-codebase-architecture",
+      "path": "engineering/improve-codebase-architecture/SKILL.md",
+      "sha256": "8617e4fe3fcbf5d5bcdd21999165cf72573c25b61e545779c84acdd76c8309f2"
+    },
+    {
+      "name": "loop-me",
+      "directory": "in-progress/loop-me",
+      "path": "in-progress/loop-me/SKILL.md",
+      "sha256": "e44d1cc3e760fb86ac42964c2a5f1fcac511715db50fb375f3f7be814de1eaa7"
+    },
+    {
+      "name": "migrate-to-shoehorn",
+      "directory": "misc/migrate-to-shoehorn",
+      "path": "misc/migrate-to-shoehorn/SKILL.md",
+      "sha256": "de4da4c11d924fac79c924b2ee3d2db4a5cb98386eb490a599119463d036ae72"
+    },
+    {
+      "name": "perfect-docs",
+      "directory": "in-progress/perfect-docs",
+      "path": "in-progress/perfect-docs/SKILL.md",
+      "sha256": "77d954d095ec75db277ed4e5e90e619ec5951c4be85ab2acb063dc0406a8f2e2"
+    },
+    {
+      "name": "pr",
+      "directory": "engineering/pr",
+      "path": "engineering/pr/SKILL.md",
+      "sha256": "ab63f1cf78647389edcd386c9427c5dfca27ed2836930c24773ffee834c19bcd"
+    },
+    {
+      "name": "prototype",
+      "directory": "engineering/prototype",
+      "path": "engineering/prototype/SKILL.md",
+      "sha256": "04a5df3294f0af9d45607555c356cb80853ae13c6e93cfa5eb7eb8f8e22aff7a"
+    },
+    {
+      "name": "research",
+      "directory": "engineering/research",
+      "path": "engineering/research/SKILL.md",
+      "sha256": "1f629e18ab899412683bc6a1c4efb4339999e27c2fdac328f26ee10a8c031d33"
+    },
+    {
+      "name": "retro",
+      "directory": "engineering/retro",
+      "path": "engineering/retro/SKILL.md",
+      "sha256": "627dbb53d8d985bac9c0b13013e0f343ae975edd8ab0a213f6a18c649f2ff0e1"
+    },
+    {
+      "name": "scaffold-exercises",
+      "directory": "misc/scaffold-exercises",
+      "path": "misc/scaffold-exercises/SKILL.md",
+      "sha256": "75f5c9d771606fb9762f16522efc954df11c324f87148d8ff069bce166257de9"
+    },
+    {
+      "name": "setup-matt-pocock-skills",
+      "directory": "engineering/setup-matt-pocock-skills",
+      "path": "engineering/setup-matt-pocock-skills/SKILL.md",
+      "sha256": "f127d9014f637ee69c6544477c81835fa675da82490e06aff6d3e6028092cacd"
+    },
+    {
+      "name": "setup-ts-deep-modules",
+      "directory": "in-progress/setup-ts-deep-modules",
+      "path": "in-progress/setup-ts-deep-modules/SKILL.md",
+      "sha256": "c7356ee122a8a60d9f95d08d4a73b1156387699f91147a16e21c45e55af65a29"
+    },
+    {
+      "name": "software-factory",
+      "directory": "in-progress/software-factory",
+      "path": "in-progress/software-factory/SKILL.md",
+      "sha256": "567326e926d5bab0548aad11effaa6aef3d4dfa1ed385af22413628f49a48285"
+    },
+    {
+      "name": "tdd",
+      "directory": "engineering/tdd",
+      "path": "engineering/tdd/SKILL.md",
+      "sha256": "b180fc844c93498d5b159496f6b6a8c70c91fcf758119b3a1d3137d67c3c55de"
+    },
+    {
+      "name": "teach",
+      "directory": "productivity/teach",
+      "path": "productivity/teach/SKILL.md",
+      "sha256": "daddaa2b6bfad40135e2b422be1b9a6e8b240552d39177264c56ead9b3284add"
+    },
+    {
+      "name": "to-questionnaire",
+      "directory": "productivity/to-questionnaire",
+      "path": "productivity/to-questionnaire/SKILL.md",
+      "sha256": "b5eb929842ee0e93d867c5e906d183d350f2f2d149eaeaa86967d94d8eda1d3b"
+    },
+    {
+      "name": "to-spec",
+      "directory": "engineering/to-spec",
+      "path": "engineering/to-spec/SKILL.md",
+      "sha256": "43ad9cf318e5e7d3d1fa360253a37021796dc87a0c2e595ad262661a10f85088"
+    },
+    {
+      "name": "to-tickets",
+      "directory": "engineering/to-tickets",
+      "path": "engineering/to-tickets/SKILL.md",
+      "sha256": "d952e2e773ace0bf72e06356d37e375f06e7e89c6071668699b3f6dffb3543c1"
+    },
+    {
+      "name": "triage",
+      "directory": "engineering/triage",
+      "path": "engineering/triage/SKILL.md",
+      "sha256": "917b0baf74be583e74f110857ed45df2766617f75c00baf61fd136d7af515edf"
+    },
+    {
+      "name": "wait-what",
+      "directory": "productivity/wait-what",
+      "path": "productivity/wait-what/SKILL.md",
+      "sha256": "d961bb37defd975c539427edb8f450cdbccdcdd552e213c1ece46676a7970905"
+    },
+    {
+      "name": "wayfinder",
+      "directory": "engineering/wayfinder",
+      "path": "engineering/wayfinder/SKILL.md",
+      "sha256": "b607096a028c2c22e51d332beca34f31ae03c51a52d2e4c6aed3a2e7561ac514"
+    },
+    {
+      "name": "wizard",
+      "directory": "engineering/wizard",
+      "path": "engineering/wizard/SKILL.md",
+      "sha256": "bdf31d48211ea559878f95a4f344aeabf8d85897488ba564382bab0b000daac1"
+    },
+    {
+      "name": "writing-beats",
+      "directory": "in-progress/writing-beats",
+      "path": "in-progress/writing-beats/SKILL.md",
+      "sha256": "a96abafa2372eede8267d770138b322d6125da8adaa7ccf0a5e08e4ee13ee71e"
+    },
+    {
+      "name": "writing-for-agents",
+      "directory": "productivity/writing-for-agents",
+      "path": "productivity/writing-for-agents/SKILL.md",
+      "sha256": "551adca942227b44192edba88acd4e8db911f0121ce58ad16944ccf6a896a74a"
+    },
+    {
+      "name": "writing-fragments",
+      "directory": "in-progress/writing-fragments",
+      "path": "in-progress/writing-fragments/SKILL.md",
+      "sha256": "298b0edd23df229183630de592ed8aa4289233560f2040691f6eb77caeaad4ea"
+    },
+    {
+      "name": "writing-shape",
+      "directory": "in-progress/writing-shape",
+      "path": "in-progress/writing-shape/SKILL.md",
+      "sha256": "f5e6c57bdd85178ace4a260c92f46da6b64ddee18215b461d875739c68976f72"
+    }
+  ]
+}

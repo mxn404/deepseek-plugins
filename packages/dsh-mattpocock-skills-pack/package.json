@@ -1,0 +1,88 @@
+{
+  "name": "dsh-mattpocock-skills-pack",
+  "version": "0.0.0",
+  "description": "All 39 skills from Matt Pocock's published Claude Code plugin (mattpocock/skills), bundled and registered as a native dsh skill provider.",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "plugin",
+    "skills",
+    "mattpocock",
+    "claude-code-plugin",
+    "engineering",
+    "tdd",
+    "code-review"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "icon": "icon.svg",
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "skills",
+    "cordis.patch.yml",
+    "locale",
+    "icon.svg",
+    "README.md",
+    "LICENSE",
+    "UPSTREAM-LICENSE",
+    "UPSTREAM.md",
+    "upstream.json"
+  ],
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0",
+    "dsh": "^0.4.0-rc.1"
+  },
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.3.0",
+    "@deepseek-ai/dsh-skill": "^0.4.0-rc.1",
+    "@deepseek-ai/schemastery": "^3.21.0"
+  },
+  "dependencies": {
+    "yaml": "^2.4.2"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "4.3.0",
+    "@deepseek-ai/dsh-error": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-llm": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-scope": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-skill": "0.4.0-rc.1",
+    "@deepseek-ai/schemastery": "3.21.0",
+    "@types/node": "^26.6.6",
+    "tsdown": "^0.23.4",
+    "typescript": "^7.0.2",
+    "vitest": "^5.0.5"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "watch": "tsdown --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "prepare": "tsdown",
+    "sync:upstream": "node scripts/sync-upstream.mjs"
+  },
+  "author": "mxn404",
+  "homepage": "https://github.com/mxn404/deepseek-plugins/tree/main/packages/dsh-mattpocock-skills-pack",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mxn404/deepseek-plugins.git",
+    "directory": "packages/dsh-mattpocock-skills-pack"
+  }
+}

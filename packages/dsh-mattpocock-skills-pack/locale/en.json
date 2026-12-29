@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Matt Pocock Skills Pack",
+    "description": "All 39 skills from Matt Pocock's published Claude Code plugin (mattpocock/skills), bundled with their reference files and registered as a native dsh skill provider."
+  }
+}

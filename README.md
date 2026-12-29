@@ -40,9 +40,11 @@ deepseek-plugins/
 |---|---|---|
 | `dsh-path-rules` | 仅宿主 | 按路径生效的 `.dsh/rules/` 规则；agent 碰到范围内的文件才注入对应约定 |
 | `dsh-lifecycle-hooks` | 仅宿主 | 用户 / 项目 / 本地三层的 `.dsh/hooks.json` 生命周期钩子：拦截/审批工具、改写结果、注入上下文、继续停下的 turn |
+| `dsh-mattpocock-skills-pack` | 仅宿主 | 打包 Matt Pocock 已发布 Claude Code 插件 `skills/` 下的全部 39 个技能，注册为 dsh bundled skill provider |
 
-`dsh-path-rules` 与 `dsh-lifecycle-hooks` 没有浏览器半：没有 `src/client/`、`dsh.client`
-与 `exports["./client"]`，`tsdown.config.ts` 也只跑 `hostConfig()`。
+`dsh-path-rules`、`dsh-lifecycle-hooks` 与 `dsh-mattpocock-skills-pack` 没有浏览器半：没有
+`src/client/`、`dsh.client` 与 `exports["./client"]`，`tsdown.config.ts` 也只跑
+`hostConfig()`。
 
 ### 已下线插件
 
@@ -55,7 +57,7 @@ deepseek-plugins/
 
 ## Windows 支持
 
-本仓两个插件都按原生 Windows（Node win32 + dsh 的 win32 组合）的行为做了适配：CI 有
+本仓插件都按原生 Windows（Node win32 + dsh 的 win32 组合）的行为做了适配：CI 有
 `windows-latest` lane，跑 install、typecheck、build 与平台无关的纯函数 spec。依赖真实 shell
 的集成测试在 Windows 上显式 skip 并说明原因（本仓测试骨架还没有 pwsh 栈）。
 POSIX 上的既有写法与匹配语义保持不变；只有两处**显式放宽**是跨平台生效的——`paths`
@@ -73,10 +75,13 @@ glob 的反斜杠归一化，以及规则文件 / module 扩展名大小写不�
   Windows 编辑器写出的 `.dsh/hooks.json` 不会被整层丢弃；module 扩展名大小写不敏感。
   `run.command` 由宿主 shell 执行（Windows 上是 pwsh），`match.tool` 要写宿主实际挂载
   的工具名。
+- **`dsh-mattpocock-skills-pack`**：只读 `node:fs` / `node:path` 与包内 `skills/`，没有
+  shell 依赖；技能路径与资源基址都由 Node 原生路径 API 生成，平台无关的 provider 测试
+  已加入 Windows CI lane。
 - **工具链**：构建脚本用平台正确的 pnpm 启动方式（Windows 上是 `pnpm.cmd`），启动失败
   会打印真实的 spawn 错误。
 
-各包 README 的 Windows 节写了细节与 pwsh 写法。
+`dsh-path-rules` 与 `dsh-lifecycle-hooks` 的 README Windows 节写了细节与 pwsh 写法。
 
 ## 首次使用
 
@@ -142,13 +147,19 @@ pnpm build
 # 全量校验
 pnpm check
 
+# 首次先落盘一个 web-backed dev profile；否则只有 base bundle，没有 Web UI
+pnpm --dir /home/ubuntu/code/deepseek-harness dsh --profile dev --from-default-profile web --dump-config
+
 # 装进专用 dev profile（绝对路径会被锚定为 link:）
 pnpm --dir /home/ubuntu/code/deepseek-harness dsh plugin --profile dev add /home/ubuntu/code/deepseek-plugins/packages/dsh-my-thing
 pnpm --dir /home/ubuntu/code/deepseek-harness dsh --profile dev --dump-config   # 应出现 "# == dsh-my-thing" 这一层
-pnpm --dir /home/ubuntu/code/deepseek-harness dsh --profile dev web
+pnpm --dir /home/ubuntu/code/deepseek-harness dsh --profile dev --no-open
 
-# 不想动 profile 时，用临时 overlay（插件行的 name 写绝对路径）
-pnpm --dir /home/ubuntu/code/deepseek-harness dsh web --patch ./packages/dsh-my-thing/cordis.patch.yml
+# 不想动现有 profile 时，用隔离的 DSH_HOME 建临时 web profile 后再 link 安装；
+# 若改用 --patch，overlay 行的 name 要写插件入口文件（lib/index.js）的绝对路径
+export DSH_HOME=/tmp/dsh-try
+pnpm --dir /home/ubuntu/code/deepseek-harness dsh --profile try --from-default-profile web --dump-config
+pnpm --dir /home/ubuntu/code/deepseek-harness dsh plugin --profile try add /home/ubuntu/code/deepseek-plugins/packages/dsh-my-thing
 ```
 
 link 安装会保留插件自己的 `node_modules`，但消费的仍是构建产物，所以改完源码记得

@@ -61,3 +61,5 @@ jobs:
           tests/format.spec.ts tests/hooks-file.spec.ts tests/command.spec.ts
           tests/discovery.spec.ts tests/session-step.spec.ts tests/observe.spec.ts
           tests/audit.spec.ts
+      - name: dsh-mattpocock-skills-pack specs
+        run: pnpm --filter dsh-mattpocock-skills-pack exec vitest run
