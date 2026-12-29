@@ -1,6 +1,6 @@
 {
   "name": "dsh-mattpocock-skills-pack",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "All 39 skills from Matt Pocock's published Claude Code plugin (mattpocock/skills), bundled and registered as a native dsh skill provider.",
   "keywords": [
     "dsh",
